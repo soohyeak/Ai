@@ -157,4 +157,12 @@ const server=http.createServer(async(req,res)=>{
  }catch(e){if(res.headersSent){if(!res.destroyed&&!res.writableEnded)res.end(JSON.stringify({type:'error',error:'INFERENCE_FAILED'})+'\n');}else json(res,controller.signal.aborted?504:502,{error:'INFERENCE_FAILED'});}finally{clearTimeout(timer);busy=false;}
 });
 server.requestTimeout=30000;server.headersTimeout=10000;
-server.listen(Number(process.env.PORT||3000),process.env.HOST||'127.0.0.1');
+server.listen(
+  Number(process.env.PORT || 10000),
+  '0.0.0.0',
+  () => {
+    console.log('AXIOM SERVER STARTED');
+    console.log('HOST: 0.0.0.0');
+    console.log('PORT:', process.env.PORT || 10000);
+  }
+);
