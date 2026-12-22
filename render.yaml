@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: axiom-integration-dev
+    runtime: node
+    plan: free
+    buildCommand: node --check server.js
+    startCommand: node server.js
+    healthCheckPath: /api/axiom/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: AXIOM_RESEARCH_ENABLED
+        value: 'false'
+      - key: AXIOM_ORIGIN
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
